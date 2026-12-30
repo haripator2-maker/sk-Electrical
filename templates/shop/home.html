@@ -1,0 +1,433 @@
+{% extends "base.html" %}
+{% load static shop_media %}
+
+{% block title %}{{ shop.name }} — Electrical &amp; Hardware Shop, Mambakkam, Chennai{% endblock %}
+{% block meta_description %}{{ shop.name }} on Kolathur Main Road, Mambakkam, Chennai. {{ shop.summary_line }} Open {{ shop.hours_summary }}. Call {{ shop.phone_display }}.{% endblock %}
+
+{% block extra_head %}
+<script type="application/ld+json">{{ json_ld|safe }}</script>
+{% endblock %}
+
+{% block content %}
+<section class="hero-banner" data-hero-carousel aria-roledescription="carousel" aria-label="Shop product highlights" tabindex="0">
+  <div class="hero-slides">
+    <div class="hero-slide is-active" data-slide aria-hidden="false">
+      <img src="{% static 'images/banner-1.webp' %}" alt="Illustrative view of electrical fittings and switchboard equipment" width="1400" height="788" fetchpriority="high">
+    </div>
+    <div class="hero-slide" data-slide aria-hidden="true">
+      <img src="{% static 'images/banner-2.webp' %}" alt="Illustrative view of pipes, fittings and water pump equipment" width="1400" height="788" loading="lazy">
+    </div>
+    <div class="hero-slide" data-slide aria-hidden="true">
+      <img src="{% static 'images/banner-3.webp' %}" alt="Illustrative view of paint cans, brushes and hardware tools" width="1400" height="788" loading="lazy">
+    </div>
+  </div>
+  <div class="hero-scrim" aria-hidden="true"></div>
+
+  <div class="wrap hero-foreground">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="status-badge {% if shop_status.is_open %}is-open{% else %}is-closed{% endif %}">
+          <span class="status-dot" aria-hidden="true"></span>
+          {{ shop_status.label }}
+        </span>
+        {% if shop_status.detail %}
+          <span>{{ shop_status.detail }}</span>
+        {% endif %}
+      </div>
+
+      <h1>
+        <span class="hero-line hero-line-1">SK Electricals</span>
+        <span class="hero-line hero-line-2">&amp; Hardwares</span>
+      </h1>
+      <p class="hero-summary hero-line hero-line-3">{{ shop.summary_line }}</p>
+
+      <div class="btn-row hero-line hero-line-4">
+        <a class="btn btn-accent" href="{% url 'enquiries:send_list' %}">Send Your List</a>
+        <a class="btn btn-whatsapp" href="{{ shop.whatsapp_url }}" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+          WhatsApp
+        </a>
+        <a class="btn btn-ghost-light" href="tel:{{ shop.phone_tel }}">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          Call {{ shop.phone_display }}
+        </a>
+      </div>
+
+      <p class="hero-meta">
+        <strong>{{ shop.full_address }}</strong> · Open {{ shop.hours_summary }} · Open since {{ shop.open_since }}
+      </p>
+    </div>
+
+    <div>
+      <div class="hero-controls">
+        <div class="hero-dots" role="tablist" aria-label="Choose banner slide">
+          <button class="hero-dot is-active" type="button" role="tab" aria-selected="true" aria-label="Slide 1: Electrical" data-slide-to="0"></button>
+          <button class="hero-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 2: Pipes and pumps" data-slide-to="1"></button>
+          <button class="hero-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 3: Paints and hardware" data-slide-to="2"></button>
+          <span class="sr-only" aria-live="polite" data-slide-status>Slide 1 of 3</span>
+        </div>
+        <div class="hero-ctrl-btns">
+          <button class="hero-ctrl-btn" type="button" data-slide-prev aria-label="Previous slide">Prev</button>
+          <button class="hero-ctrl-btn" type="button" data-slide-next aria-label="Next slide">Next</button>
+          <button class="hero-ctrl-btn" type="button" data-slide-pause aria-pressed="false" aria-label="Pause banner slideshow">Pause</button>
+        </div>
+      </div>
+      <p class="hero-note">Banner photos are illustrative category images, not photos of our shopfront or exact stock.</p>
+    </div>
+  </div>
+</section>
+
+{% if shop.shopfront_photo %}
+<section class="shopfront-strip">
+  <div class="wrap shopfront-strip-grid">
+    <img src="{{ shop.shopfront_photo.url }}" alt="{{ shop.shopfront_alt|default:shop.name }}" width="800" height="600" loading="lazy">
+    <div>
+      <h2>Our Shop in Mambakkam</h2>
+      <p>{{ shop.full_address }}. Open {{ shop.hours_summary }}, every day since {{ shop.open_since }}.</p>
+      <a class="btn btn-outline btn-sm" href="{{ shop.directions_url }}" target="_blank" rel="noopener">Get Directions</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section band-warm">
+  <div class="wrap">
+    <div class="list-callout" data-reveal>
+      <div>
+        <h2>Need a price for your material list?</h2>
+        <p>Type your items or upload a photo of a handwritten list. We will reply with the quote. No login needed.</p>
+      </div>
+      <a class="btn btn-accent" href="{% url 'enquiries:send_list' %}">Send Your List</a>
+    </div>
+  </div>
+</section>
+
+<section class="section band-white">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <h2>What We Sell</h2>
+      <a href="{% url 'shop:products' %}">Browse all products</a>
+    </div>
+
+    <div class="cat-grid">
+      {% for cat in categories %}
+        {% category_fallback_image cat.slug as fallback_img %}
+        <a class="cat-item" href="{% url 'shop:category_detail' cat.slug %}" data-reveal>
+          <div class="cat-thumb{% if not cat.photo and not fallback_img %} is-text-tile{% endif %}">
+            {% if cat.photo %}
+              <img src="{{ cat.photo.url }}" alt="{{ cat.photo_alt|default:cat.name }}" loading="lazy" width="600" height="450">
+            {% elif fallback_img %}
+              <img src="{{ fallback_img }}" alt="Illustrative photo representing {{ cat.name }}" loading="lazy" width="600" height="450">
+            {% else %}
+              <span class="cat-thumb-text">{{ cat.name }}</span>
+            {% endif %}
+          </div>
+          <div class="cat-body">
+            <span class="cat-name">{{ cat.name }}</span>
+            {% with cat_brands=cat.brands.all %}
+              {% if cat_brands %}
+                <span class="cat-brands">
+                  {% for b in cat_brands %}{{ b.display_label }}{% if not forloop.last %}, {% endif %}{% endfor %}
+                </span>
+              {% elif cat.short_note %}
+                <span class="cat-brands">{{ cat.short_note }}</span>
+              {% endif %}
+            {% endwith %}
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+    <p class="caption-note">Category photos are illustrative stock images (not photos of our actual stocked models). Ask us on WhatsApp for exact items in the shop.</p>
+  </div>
+</section>
+
+<section class="section band-navy" aria-labelledby="spotlight-heading">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <h2 id="spotlight-heading">Fans, Lighting, Switches, Pipes &amp; Pumps</h2>
+      <a href="{% url 'shop:products' %}">See all categories</a>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature-panel" data-reveal>
+        <div class="feature-graphic" aria-hidden="true">
+          <svg viewBox="0 0 120 120" width="96" height="96">
+            <g class="fan-rotor">
+              <path d="M60 54 C52 24, 48 10, 60 8 C72 10, 68 24, 60 54 Z" fill="#EFECE4"/>
+              <path d="M65 63 C95 72, 108 82, 104 92 C95 98, 84 85, 65 63 Z" fill="#EFECE4"/>
+              <path d="M55 63 C25 72, 12 82, 16 92 C25 98, 36 85, 55 63 Z" fill="#EFECE4"/>
+            </g>
+            <circle cx="60" cy="60" r="11" fill="#16324F" stroke="#D97706" stroke-width="3"/>
+            <circle cx="60" cy="60" r="4" fill="#D97706"/>
+          </svg>
+        </div>
+        <div>
+          <span class="led-switch-indicator">Cooling</span>
+          <h3>Ceiling &amp; Room Fans</h3>
+          <p>Orbit, Orient, Havells and Polar fans stocked at the shop. Message us for sweep sizes and current stock.</p>
+          <a class="btn btn-ghost-light btn-sm" href="{% url 'shop:category_detail' 'fans' %}">View Fans</a>
+        </div>
+      </div>
+
+      <div class="feature-panel" data-light-fixture data-reveal>
+        <div class="feature-graphic" aria-hidden="true">
+          <svg viewBox="0 0 120 120" width="96" height="96">
+            <g class="led-rays" stroke="#FDE68A" stroke-width="3" stroke-linecap="round">
+              <line x1="60" y1="88" x2="60" y2="104"/>
+              <line x1="38" y1="80" x2="27" y2="92"/>
+              <line x1="82" y1="80" x2="93" y2="92"/>
+              <line x1="25" y1="60" x2="12" y2="62"/>
+              <line x1="95" y1="60" x2="108" y2="62"/>
+            </g>
+            <circle class="led-glow" cx="60" cy="58" r="34" fill="#FDE68A" fill-opacity="0.22"/>
+            <rect x="52" y="10" width="16" height="10" fill="#CBD5E1"/>
+            <rect x="49" y="20" width="22" height="10" fill="#94A3B8"/>
+            <path class="led-bulb-core" d="M38 48 C38 33, 48 28, 60 28 C72 28, 82 33, 82 48 C82 59, 73 66, 70 76 L50 76 C47 66, 38 59, 38 48 Z"/>
+            <rect x="48" y="75" width="24" height="6" fill="#CBD5E1"/>
+          </svg>
+        </div>
+        <div>
+          <span class="led-switch-indicator">Lighting</span>
+          <h3>Philips LED Lights</h3>
+          <p>LED bulbs, tubelights and panels for homes and shops. Ask us on WhatsApp for wattage and rates.</p>
+          <a class="btn btn-ghost-light btn-sm" href="{% url 'shop:category_detail' 'led-lights' %}">View LED Lights</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-grid-sub" style="margin-top:1.25rem;">
+      <div class="feature-panel feature-panel-compact" data-switch-fixture data-reveal>
+        <div class="feature-graphic feature-graphic-sm" aria-hidden="true">
+          <svg viewBox="0 0 100 100" width="80" height="80">
+            <rect x="16" y="10" width="68" height="80" rx="2" fill="#EFECE4" stroke="#94A3B8" stroke-width="2"/>
+            <rect x="34" y="28" width="32" height="46" fill="#475569" stroke="#334155" stroke-width="1.5"/>
+            <g class="switch-rocker">
+              <rect x="36" y="30" width="28" height="42" fill="#FFFFFF"/>
+              <rect x="36" y="54" width="28" height="18" fill="#CBD5E1"/>
+              <line x1="36" y1="54" x2="64" y2="54" stroke="#94A3B8" stroke-width="1"/>
+            </g>
+            <circle class="switch-indicator" cx="50" cy="19" r="3.5" fill="#16A34A"/>
+          </svg>
+        </div>
+        <div>
+          <span class="led-switch-indicator">Switches</span>
+          <h3>Anchor Switches</h3>
+          <p>Switches, sockets and modular plates including Roma.</p>
+          <a class="btn btn-ghost-light btn-sm" href="{% url 'shop:category_detail' 'switches' %}">View Switches</a>
+        </div>
+      </div>
+
+      <div class="feature-panel feature-panel-compact" data-pipe-fixture data-reveal>
+        <div class="feature-graphic feature-graphic-sm" aria-hidden="true">
+          <svg viewBox="0 0 100 100" width="80" height="80">
+            <defs>
+              <clipPath id="pipe-inner-clip">
+                <rect x="10" y="39" width="80" height="22"/>
+              </clipPath>
+            </defs>
+            <rect x="8" y="32" width="84" height="36" fill="#CBD5E1"/>
+            <rect x="10" y="39" width="80" height="22" fill="#0F4C81"/>
+            <g clip-path="url(#pipe-inner-clip)">
+              <g class="pipe-water-flow">
+                <line x1="-24" y1="45" x2="-4" y2="45" stroke="#7DD3FC" stroke-width="3" stroke-linecap="round"/>
+                <line x1="8" y1="45" x2="28" y2="45" stroke="#7DD3FC" stroke-width="3" stroke-linecap="round"/>
+                <line x1="40" y1="45" x2="60" y2="45" stroke="#7DD3FC" stroke-width="3" stroke-linecap="round"/>
+                <line x1="72" y1="45" x2="92" y2="45" stroke="#7DD3FC" stroke-width="3" stroke-linecap="round"/>
+                <line x1="-10" y1="54" x2="10" y2="54" stroke="#E0F2FE" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="22" y1="54" x2="42" y2="54" stroke="#E0F2FE" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="54" y1="54" x2="74" y2="54" stroke="#E0F2FE" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="86" y1="54" x2="106" y2="54" stroke="#E0F2FE" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+            </g>
+            <rect x="2" y="28" width="10" height="44" fill="#94A3B8"/>
+            <rect x="88" y="28" width="10" height="44" fill="#94A3B8"/>
+          </svg>
+        </div>
+        <div>
+          <span class="led-switch-indicator">Pipes</span>
+          <h3>Polycab Pipes</h3>
+          <p>Electrical conduit and plumbing pipes. Ask for diameters.</p>
+          <a class="btn btn-ghost-light btn-sm" href="{% url 'shop:category_detail' 'pipes' %}">View Pipes</a>
+        </div>
+      </div>
+
+      <div class="feature-panel feature-panel-compact" data-pump-fixture data-reveal>
+        <div class="feature-graphic feature-graphic-sm" aria-hidden="true">
+          <svg viewBox="0 0 100 100" width="80" height="80">
+            <rect x="64" y="14" width="18" height="28" fill="#64748B"/>
+            <rect x="60" y="10" width="26" height="6" fill="#CBD5E1"/>
+            <circle cx="50" cy="54" r="30" fill="#1E3A5F" stroke="#CBD5E1" stroke-width="4"/>
+            <g class="pump-impeller" style="transform-origin: 50px 54px;">
+              <path d="M50 54 L50 30" stroke="#FDE68A" stroke-width="5" stroke-linecap="round"/>
+              <path d="M50 54 L71 42" stroke="#FDE68A" stroke-width="5" stroke-linecap="round"/>
+              <path d="M50 54 L71 66" stroke="#FDE68A" stroke-width="5" stroke-linecap="round"/>
+              <path d="M50 54 L50 78" stroke="#FDE68A" stroke-width="5" stroke-linecap="round"/>
+              <path d="M50 54 L29 66" stroke="#FDE68A" stroke-width="5" stroke-linecap="round"/>
+              <path d="M50 54 L29 42" stroke="#FDE68A" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <circle cx="50" cy="54" r="9" fill="#D97706" stroke="#FFFFFF" stroke-width="2"/>
+          </svg>
+        </div>
+        <div>
+          <span class="led-switch-indicator">Pumps</span>
+          <h3>Water Pumps</h3>
+          <p>CRI, Best and Kirloskar pumps stocked. Ask for HP ratings.</p>
+          <a class="btn btn-ghost-light btn-sm" href="{% url 'shop:category_detail' 'pumps' %}">View Pumps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if featured_products %}
+<section class="section band-warm">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <h2>Products in Catalogue</h2>
+      <a href="{% url 'shop:products' %}">View all</a>
+    </div>
+    <div class="product-grid">
+      {% for product in featured_products %}
+        <a class="product-card" href="{% url 'shop:product_detail' product.slug %}" data-reveal>
+          <div class="product-card-img">
+            {% if product.photo %}
+              <img src="{{ product.photo.url }}" alt="{{ product.photo_alt|default:product.name }}" loading="lazy" width="400" height="300">
+            {% else %}
+              <span class="product-card-tile">{{ product.brand.name|default:product.category.name }}</span>
+            {% endif %}
+          </div>
+          <div class="product-card-body">
+            <span class="product-meta">{{ product.category.name }}{% if product.brand %} · {{ product.brand.name }}{% endif %}</span>
+            <span class="product-name">{{ product.name }}</span>
+            <span class="product-price">{{ product.price_display }}</span>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section band-paper" id="brands">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <h2>Brands We Stock</h2>
+      <a href="{% url 'shop:products' %}">Filter by brand</a>
+    </div>
+
+    <div class="brand-marquee-bar" data-reveal>
+      <div class="brand-marquee" data-brand-marquee title="Hover or tap to pause">
+        <div class="marquee-track">
+          {% for b in all_brands %}
+            <a class="marquee-item" href="{% url 'shop:products' %}?brand={{ b.slug }}">{{ b.name }}<span class="marquee-sep" aria-hidden="true">/</span></a>
+          {% endfor %}
+          {% for b in all_brands %}
+            <a class="marquee-item" href="{% url 'shop:products' %}?brand={{ b.slug }}" tabindex="-1" aria-hidden="true">{{ b.name }}<span class="marquee-sep" aria-hidden="true">/</span></a>
+          {% endfor %}
+        </div>
+      </div>
+      <button class="marquee-toggle" type="button" data-marquee-toggle aria-pressed="false">Pause strip</button>
+    </div>
+
+    <div class="data-table-wrap" data-reveal>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">Category</th>
+            <th scope="col">Brands</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for cat in categories %}
+            {% with cat_brands=cat.brands.all %}
+              {% if cat_brands %}
+                <tr>
+                  <th scope="row"><a href="{% url 'shop:category_detail' cat.slug %}">{{ cat.name }}</a></th>
+                  <td>
+                    <div class="brand-text-list">
+                      {% for b in cat_brands %}
+                        <a class="brand-text-item" href="{% url 'shop:products' %}?brand={{ b.slug }}">
+                          {% if b.logo %}
+                            <img src="{{ b.logo.url }}" alt="{{ b.logo_alt|default:b.name }}" loading="lazy">
+                          {% else %}
+                            {{ b.display_label }}
+                          {% endif %}
+                        </a>
+                      {% endfor %}
+                    </div>
+                  </td>
+                </tr>
+              {% endif %}
+            {% endwith %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% if unassigned_brands %}
+      <div class="brand-other-row" data-reveal>
+        <strong>Other brands we stock:</strong>
+        {% for b in unassigned_brands %}
+          <a class="brand-text-item" href="{% url 'shop:products' %}?brand={{ b.slug }}">{% if b.logo %}<img src="{{ b.logo.url }}" alt="{{ b.logo_alt|default:b.name }}" loading="lazy">{% else %}{{ b.display_label }}{% endif %}</a>{% if not forloop.last %}, {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section band-white" id="location">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <h2>Visit the Shop</h2>
+      <a href="{{ shop.directions_url }}" target="_blank" rel="noopener">Get Directions</a>
+    </div>
+
+    <div class="split-grid" data-reveal>
+      <div>
+        <dl class="kv-list">
+          <dt>Address</dt>
+          <dd>{{ shop.address_line1 }}<br>{{ shop.area_city_pin }}</dd>
+
+          <dt>Hours</dt>
+          <dd>{{ shop.hours_summary }}</dd>
+
+          <dt>Phone &amp; WhatsApp</dt>
+          <dd><a href="tel:{{ shop.phone_tel }}">{{ shop.phone_display }}</a></dd>
+
+          <dt>Map Coordinates</dt>
+          <dd class="muted small">{{ shop.latitude }}, {{ shop.longitude }}</dd>
+        </dl>
+
+        <div class="btn-row" style="margin-top:1.25rem;">
+          <a class="btn btn-primary" href="{{ shop.directions_url }}" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            Get Directions
+          </a>
+          {% if shop.google_maps_url %}
+            <a class="btn btn-outline" href="{{ shop.google_maps_url }}" target="_blank" rel="noopener">Open Google Maps</a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div>
+        <div class="map-frame">
+          <iframe
+            title="Map showing {{ shop.name }} in Mambakkam, Chennai"
+            src="{{ shop.osm_embed_url }}"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+        <p class="small muted" style="margin-top:0.5rem;">If the map is slow to load on mobile data, tap <a href="{{ shop.directions_url }}" target="_blank" rel="noopener" style="white-space:nowrap;">Get Directions</a> to open it directly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% load shop_media %}
+
+{% block title %}Products{% if active_category %} — {{ active_category.name }}{% endif %}{% if active_brand %} — {{ active_brand.name }}{% endif %} | {{ shop.name }}{% endblock %}
+{% block meta_description %}Browse categories and brands stocked at {{ shop.name }}, Mambakkam, Chennai. Filter by category, brand, or search.{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="{% url 'shop:home' %}">Home</a> / Products</p>
+    <h1>
+      {% if active_category %}{{ active_category.name }}
+      {% elif active_brand %}{{ active_brand.name }}
+      {% else %}Products{% endif %}
+    </h1>
+    <p>Filter by category or brand, or send us your material list directly.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="wrap">
+    <form class="filter-bar" method="get" action="{% url 'shop:products' %}">
+      <div class="field" style="margin-bottom:0;">
+        <label for="id_q">Search</label>
+        <input id="id_q" type="search" name="q" value="{{ query }}" placeholder="Item, brand or size">
+      </div>
+      <div class="field" style="margin-bottom:0;">
+        <label for="id_category">Category</label>
+        <select id="id_category" name="category">
+          <option value="">All categories</option>
+          {% for cat in categories %}
+            <option value="{{ cat.slug }}" {% if active_category and active_category.pk == cat.pk %}selected{% endif %}>{{ cat.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field" style="margin-bottom:0;">
+        <label for="id_brand">Brand</label>
+        <select id="id_brand" name="brand">
+          <option value="">All brands</option>
+          {% for b in brands %}
+            <option value="{{ b.slug }}" {% if active_brand and active_brand.pk == b.pk %}selected{% endif %}>{{ b.display_label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" type="submit">Filter</button>
+        {% if active_category or active_brand or query %}
+          <a class="btn btn-outline" href="{% url 'shop:products' %}">Clear</a>
+        {% endif %}
+      </div>
+    </form>
+
+    {% if products %}
+      <p class="small muted" style="margin-bottom:0.85rem;">Showing {{ products|length }} product{{ products|length|pluralize }}.</p>
+      <div class="product-grid">
+        {% for product in products %}
+          <a class="product-card" href="{% url 'shop:product_detail' product.slug %}">
+            <div class="product-card-img">
+              {% if product.photo %}
+                <img src="{{ product.photo.url }}" alt="{{ product.photo_alt|default:product.name }}" loading="lazy" width="400" height="300">
+              {% else %}
+                <span class="product-card-tile">{{ product.brand.name|default:product.category.name }}</span>
+              {% endif %}
+            </div>
+            <div class="product-card-body">
+              <span class="product-meta">{{ product.category.name }}{% if product.brand %} · {{ product.brand.name }}{% endif %}</span>
+              <span class="product-name">{{ product.name }}</span>
+              <span class="product-price">{{ product.price_display }}</span>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-box">
+        {% if total_products_count == 0 %}
+          <h2 style="font-size:1.35rem; margin-bottom:0.35rem;">Individual item listings are being added</h2>
+          <p>We stock all the categories and brands shown below. For current sizes, models and prices, send us your list or message us on WhatsApp.</p>
+        {% else %}
+          <h2 style="font-size:1.35rem; margin-bottom:0.35rem;">No listed items match this filter</h2>
+          <p>Try clearing filters, or ask us directly for the item and size you need.</p>
+        {% endif %}
+        <div class="btn-row" style="margin-top:0.75rem;">
+          <a class="btn btn-accent" href="{% url 'enquiries:send_list' %}">Send Your List</a>
+          <a class="btn btn-whatsapp" href="{{ shop.whatsapp_url }}" target="_blank" rel="noopener">WhatsApp {{ shop.phone_display }}</a>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Categories</h2>
+    </div>
+    <div class="cat-grid">
+      {% for cat in categories %}
+        {% category_fallback_image cat.slug as fallback_img %}
+        <a class="cat-item" href="{% url 'shop:category_detail' cat.slug %}" data-reveal>
+          <div class="cat-thumb{% if not cat.photo and not fallback_img %} is-text-tile{% endif %}">
+            {% if cat.photo %}
+              <img src="{{ cat.photo.url }}" alt="{{ cat.photo_alt|default:cat.name }}" loading="lazy" width="600" height="450">
+            {% elif fallback_img %}
+              <img src="{{ fallback_img }}" alt="Illustrative photo representing {{ cat.name }}" loading="lazy" width="600" height="450">
+            {% else %}
+              <span class="cat-thumb-text">{{ cat.name }}</span>
+            {% endif %}
+          </div>
+          <div class="cat-body">
+            <span class="cat-name">{{ cat.name }}</span>
+            {% if cat.short_note %}<span class="cat-brands">{{ cat.short_note }}</span>{% endif %}
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+    <p class="caption-note">Category photos are illustrative stock images (not photos of our actual stocked models).</p>
+  </div>
+</section>
+
+{% if display_brands %}
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{% if active_category %}Brands in {{ active_category.name }}{% else %}Brands We Stock{% endif %}</h2>
+    </div>
+    <div class="brand-text-list">
+      {% for b in display_brands %}
+        <a class="btn btn-outline btn-sm" href="{% url 'shop:products' %}?brand={{ b.slug }}">
+          {% if b.logo %}
+            <img src="{{ b.logo.url }}" alt="{{ b.logo_alt|default:b.name }}" style="height:20px;width:auto;">
+          {% else %}
+            {{ b.display_label }}
+          {% endif %}
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

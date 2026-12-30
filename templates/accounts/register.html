@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account | {{ shop.name }}{% endblock %}
+{% block meta_description %}Create a customer account at {{ shop.name }} using your name, mobile number and password.{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="{% url 'shop:home' %}">Home</a> / Create Account</p>
+    <h1>Create Customer Account</h1>
+    <p>Register with your name, mobile number and password. Email is optional.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="wrap">
+    <div class="form-panel form-panel-narrow">
+      {% if form.non_field_errors %}
+        <div class="msg msg-error" role="alert">
+          {% for err in form.non_field_errors %}{{ err }}{% endfor %}
+        </div>
+      {% endif %}
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+
+        <div class="field">
+          <label for="{{ form.full_name.id_for_label }}">{{ form.full_name.label }}</label>
+          {{ form.full_name }}
+          {% if form.full_name.errors %}<p class="field-error">{{ form.full_name.errors|join:", " }}</p>{% endif %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.mobile.id_for_label }}">{{ form.mobile.label }}</label>
+          {{ form.mobile }}
+          {% if form.mobile.errors %}<p class="field-error">{{ form.mobile.errors|join:", " }}</p>{% endif %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+          {{ form.email }}
+          {% if form.email.errors %}<p class="field-error">{{ form.email.errors|join:", " }}</p>{% endif %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.password1.id_for_label }}">{{ form.password1.label }}</label>
+          {{ form.password1 }}
+          <span class="field-help">{{ form.password1.help_text }}</span>
+          {% if form.password1.errors %}<p class="field-error">{{ form.password1.errors|join:", " }}</p>{% endif %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.password2.id_for_label }}">{{ form.password2.label }}</label>
+          {{ form.password2 }}
+          {% if form.password2.errors %}<p class="field-error">{{ form.password2.errors|join:", " }}</p>{% endif %}
+        </div>
+
+        <div class="hp-field" aria-hidden="true">
+          <label for="{{ form.company_website.id_for_label }}">{{ form.company_website.label }}</label>
+          {{ form.company_website }}
+        </div>
+
+        <button class="btn btn-primary" type="submit">Create Account</button>
+      </form>
+
+      <p class="inline-note">Only lists sent while logged in will appear in My Account.</p>
+
+      <div class="auth-links">
+        <span>Already have an account? <a href="{% url 'accounts:login' %}">Log in</a></span>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

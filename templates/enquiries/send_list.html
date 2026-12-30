@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Send Your List | {{ shop.name }}{% endblock %}
+{% block meta_description %}Type your electrical or hardware material list or upload a photo of a handwritten list to get a quote from {{ shop.name }}, Mambakkam.{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="{% url 'shop:home' %}">Home</a> / Send Your List</p>
+    <h1>Send Your List</h1>
+    <p>Type your items or upload a photo of a handwritten list. We will reply with the quote. No login needed.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="wrap split-grid">
+    <div class="form-panel">
+      {% if form.non_field_errors %}
+        <div class="msg msg-error" role="alert">
+          {% for err in form.non_field_errors %}{{ err }}{% endfor %}
+        </div>
+      {% endif %}
+
+      <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+
+        <div class="field">
+          <label for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>
+          {{ form.name }}
+          {% if form.name.errors %}<p class="field-error">{{ form.name.errors|join:", " }}</p>{% endif %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.phone.id_for_label }}">{{ form.phone.label }}</label>
+          {{ form.phone }}
+          {% if form.phone.errors %}<p class="field-error">{{ form.phone.errors|join:", " }}</p>{% endif %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.items_text.id_for_label }}">{{ form.items_text.label }}</label>
+          {{ form.items_text }}
+          <span class="field-help">Include sizes, brands or quantities if you know them.</span>
+          {% if form.items_text.errors %}<p class="field-error">{{ form.items_text.errors|join:", " }}</p>{% endif %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.photo.id_for_label }}">{{ form.photo.label }}</label>
+          {{ form.photo }}
+          <span class="field-help">{{ form.photo.help_text }}</span>
+          <span class="field-help" data-file-hint></span>
+          {% if form.photo.errors %}<p class="field-error">{{ form.photo.errors|join:", " }}</p>{% endif %}
+        </div>
+
+        <div class="hp-field" aria-hidden="true">
+          <label for="{{ form.company_website.id_for_label }}">{{ form.company_website.label }}</label>
+          {{ form.company_website }}
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-accent" type="submit">Send List for Quote</button>
+        </div>
+      </form>
+
+      <p class="inline-note">
+        Uploaded photos are kept private and visible only to shop staff{% if user.is_authenticated and user.is_customer %} and your account{% endif %}.
+      </p>
+    </div>
+
+    <div>
+      <div class="empty-box" style="margin-bottom:1rem;">
+        <h2 style="font-size:1.3rem;">Rather call or message?</h2>
+        <p class="small">You can also send your list directly on WhatsApp or call us during shop hours ({{ shop.hours_summary }}).</p>
+        <div class="btn-row">
+          <a class="btn btn-whatsapp btn-sm" href="{{ shop.whatsapp_url }}" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-outline btn-sm" href="tel:{{ shop.phone_tel }}">Call {{ shop.phone_display }}</a>
+        </div>
+      </div>
+
+      {% if user.is_authenticated and user.is_customer %}
+        <p class="small muted">You are logged in as <strong>{{ user.customer_profile.full_name }}</strong>. This list will be saved in <a href="{% url 'accounts:account' %}">My Account</a> so you can check its status.</p>
+      {% else %}
+        <p class="small muted">Want to track your list status online? <a href="{% url 'accounts:login' %}?next={% url 'enquiries:send_list' %}">Log in</a> or <a href="{% url 'accounts:register' %}">create a customer account</a> first. Login is optional.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

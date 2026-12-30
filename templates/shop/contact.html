@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Contact &amp; Directions | {{ shop.name }}{% endblock %}
+{% block meta_description %}Visit {{ shop.name }} at {{ shop.full_address }}. Open {{ shop.hours_summary }}. Call or WhatsApp {{ shop.phone_display }}.{% endblock %}
+
+{% block extra_head %}
+<script type="application/ld+json">{{ json_ld|safe }}</script>
+{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="{% url 'shop:home' %}">Home</a> / Contact</p>
+    <h1>Contact</h1>
+    <p>{{ shop.full_address }}</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="wrap split-grid">
+    <div>
+      <p style="margin-bottom:0.85rem;">
+        <span class="status-badge {% if shop_status.is_open %}is-open{% else %}is-closed{% endif %}">
+          <span class="status-dot" aria-hidden="true"></span>
+          {{ shop_status.label }}
+        </span>
+        {% if shop_status.detail %}<span class="muted small" style="margin-left:0.4rem;">{{ shop_status.detail }}</span>{% endif %}
+      </p>
+
+      <dl class="kv-list">
+        <dt>Address</dt>
+        <dd>{{ shop.address_line1 }}<br>{{ shop.area_city_pin }}</dd>
+
+        <dt>Phone &amp; WhatsApp</dt>
+        <dd><a href="tel:{{ shop.phone_tel }}">{{ shop.phone_display }}</a></dd>
+
+        <dt>Map Pin</dt>
+        <dd class="muted">{{ shop.latitude }}, {{ shop.longitude }}</dd>
+      </dl>
+
+      <div class="btn-row" style="margin:1.1rem 0;">
+        <a class="btn btn-primary" href="tel:{{ shop.phone_tel }}">Call Now</a>
+        <a class="btn btn-whatsapp" href="{{ shop.whatsapp_url }}" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-accent" href="{% url 'enquiries:send_list' %}">Send Your List</a>
+        <a class="btn btn-outline" href="{{ shop.directions_url }}" target="_blank" rel="noopener">Get Directions</a>
+      </div>
+
+      <h2 style="font-size:1.35rem; margin-top:1.25rem;">Opening Hours</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <tbody>
+            {% for h in hours %}
+              <tr>
+                <th scope="row">{{ h.get_weekday_display }}</th>
+                <td>{% if h.is_closed %}Closed{% else %}{{ h.open_display }} – {{ h.close_display }}{% endif %}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div>
+      <div class="map-frame">
+        <iframe
+          title="Map showing {{ shop.name }} in Mambakkam, Chennai"
+          src="{{ shop.osm_embed_url }}"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+      {% if shop.google_maps_url %}
+        <p class="inline-note">
+          <a href="{{ shop.google_maps_url }}" target="_blank" rel="noopener">Open in Google Maps</a>
+        </p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

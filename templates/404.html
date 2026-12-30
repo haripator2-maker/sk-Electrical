@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found | {{ shop.name }}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div class="wrap">
+    <h1>Page not found</h1>
+    <p>That page does not exist or may have moved.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="wrap">
+    <div class="btn-row">
+      <a class="btn btn-primary" href="{% url 'shop:home' %}">Go to Home</a>
+      <a class="btn btn-outline" href="{% url 'shop:products' %}">Browse Products</a>
+      <a class="btn btn-accent" href="{% url 'enquiries:send_list' %}">Send Your List</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

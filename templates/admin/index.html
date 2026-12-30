@@ -1,0 +1,172 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block content %}
+<style>
+  .sk-dash-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 10px;
+    margin: 0 0 20px;
+  }
+  .sk-stat {
+    background: #fff;
+    border: 1px solid #ccc;
+    border-top: 4px solid #16324F;
+    padding: 12px 14px;
+  }
+  .sk-stat-new { border-top-color: #B45309; background: #FFFBEB; }
+  .sk-stat-num { font-size: 28px; font-weight: 700; line-height: 1.1; color: #161616; }
+  .sk-stat-label { font-size: 13px; color: #4D4D4A; margin-top: 2px; }
+
+  .sk-quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 22px;
+  }
+  .sk-quick a {
+    display: inline-block;
+    padding: 10px 14px;
+    background: #16324F;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .sk-quick a.sk-q-accent { background: #B45309; }
+  .sk-quick a.sk-q-alt { background: #fff; color: #16324F; border: 1px solid #16324F; }
+
+  .sk-enq-table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #ccc; margin-bottom: 24px; }
+  .sk-enq-table th, .sk-enq-table td { padding: 10px; border-bottom: 1px solid #ddd; text-align: left; vertical-align: top; font-size: 13px; }
+  .sk-enq-table th { background: #f2f1ec; font-weight: 700; }
+  .sk-row-new { background: #FFFBEB; }
+  .sk-badge { display: inline-block; padding: 2px 7px; font-weight: 700; font-size: 11px; text-transform: uppercase; border: 1px solid; }
+  .sk-badge-new { background: #FEF3C7; color: #5B2B06; border-color: #B45309; }
+  .sk-badge-replied { background: #E6F2E9; color: #14532D; border-color: #14532D; }
+  .sk-badge-closed { background: #EFECE4; color: #4D4D4A; border-color: #999; }
+  .sk-inline-form { display: inline; }
+  .sk-inline-btn {
+    padding: 4px 8px;
+    font-size: 12px;
+    cursor: pointer;
+    border: 1px solid #16324F;
+    background: #fff;
+    color: #16324F;
+    margin-right: 4px;
+    margin-top: 2px;
+  }
+  .sk-inline-btn:hover { background: #16324F; color: #fff; }
+</style>
+
+<div>
+  <div class="sk-dash-stats">
+    <div class="sk-stat sk-stat-new">
+      <div class="sk-stat-num">{{ new_count }}</div>
+      <div class="sk-stat-label">New Enquiries</div>
+    </div>
+    <div class="sk-stat">
+      <div class="sk-stat-num">{{ replied_count }}</div>
+      <div class="sk-stat-label">Replied</div>
+    </div>
+    <div class="sk-stat">
+      <div class="sk-stat-num">{{ closed_count }}</div>
+      <div class="sk-stat-label">Closed</div>
+    </div>
+    <div class="sk-stat">
+      <div class="sk-stat-num">{{ products_count }}</div>
+      <div class="sk-stat-label">Products Listed</div>
+    </div>
+    <div class="sk-stat">
+      <div class="sk-stat-num">{{ shop_status.label }}</div>
+      <div class="sk-stat-label">Shop Status (IST)</div>
+    </div>
+  </div>
+
+  <h2>New &amp; Recent Enquiries</h2>
+  {% if dashboard_enquiries %}
+    <div style="overflow-x:auto;">
+      <table class="sk-enq-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Status</th>
+            <th>Customer</th>
+            <th>List</th>
+            <th>Photo</th>
+            <th>Received</th>
+            <th>Quick actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for e in dashboard_enquiries %}
+            <tr class="{% if e.status == 'new' %}sk-row-new{% endif %}">
+              <td><a href="{% url 'admin:enquiries_enquiry_change' e.pk %}">#{{ e.pk }}</a></td>
+              <td><span class="sk-badge sk-badge-{{ e.status }}">{{ e.get_status_display }}</span></td>
+              <td>
+                <strong>{{ e.name }}</strong><br>
+                <a href="tel:{{ e.phone }}">{{ e.phone }}</a> ·
+                <a href="https://wa.me/{{ e.whatsapp_digits }}" target="_blank" rel="noopener">WhatsApp</a>
+              </td>
+              <td>
+                {% if e.items_text %}
+                  {{ e.items_text|truncatechars:90 }}
+                {% else %}
+                  <em>(Photo only)</em>
+                {% endif %}
+              </td>
+              <td>
+                {% if e.photo %}
+                  <a href="{% url 'enquiries:photo' e.pk %}" target="_blank" rel="noopener">Open photo</a>
+                {% else %}-{% endif %}
+              </td>
+              <td style="white-space:nowrap;">{{ e.created_at|date:"d M, g:i A" }}</td>
+              <td style="white-space:nowrap;">
+                {% if e.status != 'replied' %}
+                  <form class="sk-inline-form" method="post" action="{% url 'admin:enquiry_quick_status' e.pk %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="status" value="replied">
+                    <button class="sk-inline-btn" type="submit">Mark Replied</button>
+                  </form>
+                {% endif %}
+                {% if e.status != 'closed' %}
+                  <form class="sk-inline-form" method="post" action="{% url 'admin:enquiry_quick_status' e.pk %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="status" value="closed">
+                    <button class="sk-inline-btn" type="submit">Mark Closed</button>
+                  </form>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p style="margin-bottom:20px;">No enquiries yet. When customers send a list from the website, new ones will show at the top here.</p>
+  {% endif %}
+
+  <h2>Quick Links</h2>
+  <div class="sk-quick">
+    <a class="sk-q-accent" href="{{ quick_links.add_product }}">+ Add a product</a>
+    <a href="{{ quick_links.change_hours }}">Change opening hours</a>
+    <a href="{{ quick_links.add_holiday }}">Post a holiday notice</a>
+    <a class="sk-q-alt" href="{{ quick_links.import_csv }}">Import products (CSV)</a>
+    <a class="sk-q-alt" href="{{ quick_links.shop_details }}">Edit shop details</a>
+    <a class="sk-q-alt" href="{{ quick_links.customers_list }}">Reset customer password</a>
+    <a class="sk-q-alt" href="{{ quick_links.brands_list }}">Manage brands</a>
+    <a class="sk-q-alt" href="{{ quick_links.enquiries_list }}">All enquiries</a>
+  </div>
+
+  {% if active_notices %}
+    <div style="background:#FEF3C7;border:1px solid #B45309;padding:10px 14px;margin-bottom:20px;color:#5B2B06;">
+      <strong>Active holiday notice(s):</strong>
+      {% for n in active_notices %}{{ n.title }} ({{ n.start_date }} to {{ n.end_date }}){% if not forloop.last %}; {% endif %}{% endfor %}
+    </div>
+  {% endif %}
+
+  <hr style="border:0;border-top:1px solid #ccc;margin:20px 0;">
+  <h2>All Admin Sections</h2>
+  {{ block.super }}
+</div>
+{% endblock %}

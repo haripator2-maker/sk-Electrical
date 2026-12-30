@@ -1,0 +1,146 @@
+{% load static %}<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ shop.name }} — Mambakkam, Chennai{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}{{ shop.summary_line }} {{ shop.full_address }}. Call or WhatsApp {{ shop.phone_display }}.{% endblock %}">
+  <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ shop.name }}">
+  <meta property="og:title" content="{% block og_title %}{{ shop.name }} — Mambakkam, Chennai{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{{ shop.summary_line }} Open {{ shop.hours_summary }}.{% endblock %}">
+  <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% url 'shop:og_image' %}">
+
+  <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <style>
+    :root {
+      --primary: {{ shop.primary_color|default:"#16324F" }};
+      --accent: {{ shop.accent_color|default:"#B45309" }};
+    }
+  </style>
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="top-strip">
+    <div class="wrap">
+      <span>{{ shop.area_city_pin }} · Open {{ shop.hours_summary }}</span>
+      <span><a href="tel:{{ shop.phone_tel }}">Call {{ shop.phone_display }}</a></span>
+    </div>
+  </div>
+
+  <header class="site-header" data-sticky-header>
+    <div class="wrap header-inner">
+      <a class="brand-mark" href="{% url 'shop:home' %}">
+        <strong>{{ shop.name }}</strong>
+        <span>Since {{ shop.open_since }} · Mambakkam</span>
+      </a>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        Menu
+      </button>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="{% url 'shop:home' %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>Home</a></li>
+          <li><a href="{% url 'shop:products' %}" {% if request.resolver_match.url_name == 'products' or request.resolver_match.url_name == 'product_detail' %}aria-current="page"{% endif %}>Products</a></li>
+          <li><a href="{% url 'shop:about' %}" {% if request.resolver_match.url_name == 'about' %}aria-current="page"{% endif %}>About</a></li>
+          <li><a href="{% url 'shop:contact' %}" {% if request.resolver_match.url_name == 'contact' %}aria-current="page"{% endif %}>Contact</a></li>
+          {% if user.is_authenticated and user.is_customer %}
+            <li><a href="{% url 'accounts:account' %}" {% if request.resolver_match.url_name == 'account' %}aria-current="page"{% endif %}>My Account</a></li>
+          {% elif not user.is_authenticated %}
+            <li><a href="{% url 'accounts:login' %}" {% if request.resolver_match.url_name == 'login' %}aria-current="page"{% endif %}>Login</a></li>
+          {% endif %}
+          <li><a class="nav-cta" href="{% url 'enquiries:send_list' %}" {% if request.resolver_match.url_name == 'send_list' %}aria-current="page"{% endif %}>Send Your List</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  {% if shop_notices %}
+    {% for notice in shop_notices %}
+      <div class="notice-banner" role="status">
+        <div class="wrap">
+          <strong>Notice:</strong> {{ notice.title }}{% if notice.message %} — {{ notice.message }}{% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <main id="main-content">
+    {% if messages %}
+      <div class="wrap messages-wrap">
+        {% for message in messages %}
+          <div class="msg msg-{{ message.tags }}" role="status">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h3>{{ shop.name }}</h3>
+          <p>{{ shop.full_address }}</p>
+          <p>Open {{ shop.hours_summary }} · Open since {{ shop.open_since }}</p>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <p>
+            Phone &amp; WhatsApp: <a href="tel:{{ shop.phone_tel }}">{{ shop.phone_display }}</a><br>
+            <a href="{{ shop.whatsapp_url }}" target="_blank" rel="noopener">Message on WhatsApp</a><br>
+            <a href="{{ shop.directions_url }}" target="_blank" rel="noopener">Get Directions</a>
+          </p>
+        </div>
+        <div>
+          <h3>Pages</h3>
+          <ul class="footer-links">
+            <li><a href="{% url 'shop:products' %}">Products</a></li>
+            <li><a href="{% url 'enquiries:send_list' %}">Send Your List</a></li>
+            <li><a href="{% url 'shop:about' %}">About</a></li>
+            <li><a href="{% url 'shop:contact' %}">Contact</a></li>
+            <li><a href="{% url 'accounts:login' %}">Customer Login</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>{{ shop.name }}, Mambakkam, Chennai - 600127</span>
+        <span>Illustrative photos · <a href="{% url 'shop:photo_credits' %}">Photo credits &amp; licences</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="region" aria-label="Quick contact">
+    <a class="mb-call" href="tel:{{ shop.phone_tel }}">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      Call
+    </a>
+    <a class="mb-wa" href="{{ shop.whatsapp_url }}" target="_blank" rel="noopener">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+      WhatsApp
+    </a>
+  </div>
+
+  <script src="{% static 'js/site.js' %}" defer></script>
+</body>
+</html>

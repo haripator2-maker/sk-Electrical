@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Photo Credits &amp; Licences | {{ shop.name }}{% endblock %}
+{% block meta_description %}Attribution and licence details for the illustrative Wikimedia Commons images used on the {{ shop.name }} website.{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="{% url 'shop:home' %}">Home</a> / Photo Credits</p>
+    <h1>Photo Credits &amp; Licences</h1>
+    <p>All banner and category images below are illustrative photos from Wikimedia Commons under free licences. None represent our actual shopfront, staff, or specific stocked models.</p>
+  </div>
+</div>
+
+<section class="section band-white">
+  <div class="wrap">
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">Usage</th>
+            <th scope="col">Original File</th>
+            <th scope="col">Author</th>
+            <th scope="col">Licence</th>
+            <th scope="col">Changes</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in credits %}
+            <tr>
+              <th scope="row">{{ item.usage }}</th>
+              <td><a href="{{ item.page }}" target="_blank" rel="noopener">{{ item.title }}</a></td>
+              <td>{{ item.artist }}</td>
+              <td>
+                {% if item.license_url %}
+                  <a href="{{ item.license_url }}" target="_blank" rel="noopener">{{ item.license }}</a>
+                {% else %}
+                  {{ item.license }}
+                {% endif %}
+              </td>
+              <td class="small muted">{{ item.changes }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="inline-note">When real photos are added to <code>/photos</code> or uploaded in staff admin, they replace these illustrative images automatically.</p>
+  </div>
+</section>
+{% endblock %}

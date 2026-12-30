@@ -1,0 +1,147 @@
+{% load i18n static %}<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Shop staff login — SK Electricals &amp; Hardwares</title>
+  <style>
+    :root {
+      --bg: #F7F6F2;
+      --surface: #FFFFFF;
+      --ink: #161616;
+      --muted: #4D4D4A;
+      --border: #CFCBC0;
+      --primary: {{ shop.primary_color|default:"#16324F" }};
+      --accent: {{ shop.accent_color|default:"#B45309" }};
+      --err-bg: #F7E5E3;
+      --err-ink: #7F1D1D;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--ink);
+      border-top: 6px solid var(--accent);
+      padding: 1.75rem 1.5rem;
+    }
+    .kicker {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0 0 0.3rem;
+      font-weight: 600;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-size: 1.7rem;
+      color: var(--primary);
+      line-height: 1.15;
+    }
+    .note {
+      margin: 0 0 1.2rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .error-box {
+      background: var(--err-bg);
+      color: var(--err-ink);
+      border: 1px solid var(--err-ink);
+      padding: 0.65rem 0.8rem;
+      font-size: 0.92rem;
+      margin-bottom: 1rem;
+    }
+    .field {
+      margin-bottom: 1rem;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 0.3rem;
+    }
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.55rem 0.7rem;
+      font-size: 1rem;
+      border: 1px solid #8A867C;
+      background: #FFFFFF;
+      color: var(--ink);
+    }
+    button {
+      width: 100%;
+      min-height: 46px;
+      border: 0;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+    button:hover { background: #0F2338; }
+    .back {
+      margin-top: 1rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .back a { color: var(--primary); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <p class="kicker">SK Electricals &amp; Hardwares</p>
+    <h1>Shop staff login</h1>
+    <p class="note">For authorized shop staff only. Customers should use the regular customer login page.</p>
+
+    {% if rate_limit_error %}
+      <div class="error-box" role="alert">{{ rate_limit_error }}</div>
+    {% elif form.non_field_errors %}
+      <div class="error-box" role="alert">
+        {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+      </div>
+    {% endif %}
+
+    {% if user.is_authenticated and not user.is_staff %}
+      <div class="error-box" role="alert">
+        You are currently signed in as a customer account, which cannot open staff pages.
+      </div>
+    {% endif %}
+
+    <form action="{{ app_path }}" method="post" novalidate>
+      {% csrf_token %}
+      <div class="field">
+        <label for="id_username">Staff username</label>
+        <input type="text" name="username" id="id_username" autocomplete="username" autofocus required value="{{ form.username.value|default:'' }}">
+        {% if form.username.errors %}<div class="error-box" style="margin-top:0.3rem;padding:0.35rem 0.5rem;">{{ form.username.errors|join:", " }}</div>{% endif %}
+      </div>
+
+      <div class="field">
+        <label for="id_password">Password</label>
+        <input type="password" name="password" id="id_password" autocomplete="current-password" required>
+        {% if form.password.errors %}<div class="error-box" style="margin-top:0.3rem;padding:0.35rem 0.5rem;">{{ form.password.errors|join:", " }}</div>{% endif %}
+      </div>
+
+      <input type="hidden" name="next" value="{{ next }}">
+      <button type="submit">Log in</button>
+    </form>
+
+    <p class="back">Looking for the shop website? <a href="/">Return to website</a></p>
+  </main>
+</body>
+</html>

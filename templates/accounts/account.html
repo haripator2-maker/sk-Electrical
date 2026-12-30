@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}My Account | {{ shop.name }}{% endblock %}
+{% block meta_description %}View your sent material lists, status updates, and edit your details.{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:0.75rem;">
+    <div>
+      <p class="breadcrumb"><a href="{% url 'shop:home' %}">Home</a> / My Account</p>
+      <h1>My Account</h1>
+      <p>{{ profile.full_name }} · {{ profile.formatted_mobile }}</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-accent btn-sm" href="{% url 'enquiries:send_list' %}">Send a New List</a>
+      <form method="post" action="{% url 'accounts:logout' %}" style="margin:0;">
+        {% csrf_token %}
+        <button class="btn btn-outline btn-sm" type="submit">Log Out</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<section class="section">
+  <div class="wrap account-grid">
+    <div>
+      <div class="section-head">
+        <h2>My Sent Lists</h2>
+      </div>
+
+      {% if enquiries %}
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Items</th>
+                <th scope="col">Status</th>
+                <th scope="col">Photo</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for e in enquiries %}
+                <tr>
+                  <td style="white-space:nowrap;">
+                    #{{ e.pk }}<br>
+                    <span class="small muted">{{ e.created_at|date:"d M Y, g:i A" }}</span>
+                  </td>
+                  <td>
+                    {% if e.items_text %}
+                      {{ e.items_text|linebreaksbr }}
+                    {% else %}
+                      <span class="muted">(Handwritten list photo only)</span>
+                    {% endif %}
+                  </td>
+                  <td>
+                    <span class="pill pill-{{ e.status }}">{{ e.get_status_display }}</span>
+                  </td>
+                  <td>
+                    {% if e.photo %}
+                      <a href="{% url 'enquiries:photo' e.pk %}" target="_blank" rel="noopener">View photo</a>
+                    {% else %}
+                      <span class="muted">-</span>
+                    {% endif %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="empty-box">
+          <p>No lists sent from this account yet.</p>
+          <a class="btn btn-accent btn-sm" href="{% url 'enquiries:send_list' %}">Send Your First List</a>
+        </div>
+      {% endif %}
+    </div>
+
+    <div>
+      <div class="form-panel" style="margin-bottom:1.25rem;">
+        <h2 style="font-size:1.35rem; margin-bottom:0.75rem;">Your Details</h2>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          <input type="hidden" name="action" value="update_profile">
+
+          <div class="field">
+            <label for="{{ profile_form.full_name.id_for_label }}">{{ profile_form.full_name.label }}</label>
+            {{ profile_form.full_name }}
+            {% if profile_form.full_name.errors %}<p class="field-error">{{ profile_form.full_name.errors|join:", " }}</p>{% endif %}
+          </div>
+
+          <div class="field">
+            <label for="{{ profile_form.mobile.id_for_label }}">{{ profile_form.mobile.label }}</label>
+            {{ profile_form.mobile }}
+            {% if profile_form.mobile.errors %}<p class="field-error">{{ profile_form.mobile.errors|join:", " }}</p>{% endif %}
+          </div>
+
+          <div class="field">
+            <label for="{{ profile_form.email.id_for_label }}">{{ profile_form.email.label }}</label>
+            {{ profile_form.email }}
+            {% if profile_form.email.errors %}<p class="field-error">{{ profile_form.email.errors|join:", " }}</p>{% endif %}
+          </div>
+
+          <button class="btn btn-primary btn-sm" type="submit">Save Details</button>
+        </form>
+      </div>
+
+      <div class="form-panel">
+        <h2 style="font-size:1.35rem; margin-bottom:0.75rem;">Change Password</h2>
+        {% if password_form.non_field_errors %}
+          <div class="msg msg-error" role="alert">
+            {% for err in password_form.non_field_errors %}{{ err }}{% endfor %}
+          </div>
+        {% endif %}
+        <form method="post" novalidate>
+          {% csrf_token %}
+          <input type="hidden" name="action" value="change_password">
+
+          <div class="field">
+            <label for="{{ password_form.old_password.id_for_label }}">{{ password_form.old_password.label }}</label>
+            {{ password_form.old_password }}
+            {% if password_form.old_password.errors %}<p class="field-error">{{ password_form.old_password.errors|join:", " }}</p>{% endif %}
+          </div>
+
+          <div class="field">
+            <label for="{{ password_form.new_password1.id_for_label }}">{{ password_form.new_password1.label }}</label>
+            {{ password_form.new_password1 }}
+            {% if password_form.new_password1.errors %}<p class="field-error">{{ password_form.new_password1.errors|join:", " }}</p>{% endif %}
+          </div>
+
+          <div class="field">
+            <label for="{{ password_form.new_password2.id_for_label }}">{{ password_form.new_password2.label }}</label>
+            {{ password_form.new_password2 }}
+            {% if password_form.new_password2.errors %}<p class="field-error">{{ password_form.new_password2.errors|join:", " }}</p>{% endif %}
+          </div>
+
+          <button class="btn btn-outline btn-sm" type="submit">Update Password</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

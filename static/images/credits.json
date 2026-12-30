@@ -1,0 +1,112 @@
+[
+  {
+    "file": "static/images/banner-1.webp",
+    "usage": "Home Hero Banner — Slide 1 (Electrical)",
+    "title": "File:MCB Circuit breakers for DIN rail.jpg",
+    "artist": "Santeri Viinamäki",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:MCB_Circuit_breakers_for_DIN_rail.jpg",
+    "changes": "Cropped/resized to 1400x788 and converted to WebP (EXIF stripped)."
+  },
+  {
+    "file": "static/images/banner-2.webp",
+    "usage": "Home Hero Banner — Slide 2 (Pipes)",
+    "title": "File:Acu-Therm Coex white skinned HDPE Pipe lengths..jpg",
+    "artist": "GordonJ86",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Acu-Therm_Coex_white_skinned_HDPE_Pipe_lengths..jpg",
+    "changes": "Cropped/resized to 1400x788 and converted to WebP (EXIF stripped)."
+  },
+  {
+    "file": "static/images/banner-3.webp",
+    "usage": "Home Hero Banner — Slide 3 (Paints & Finishing)",
+    "title": "File:Art-wall-brush-painting (23698214684).jpg",
+    "artist": "www.Pixel.la Free Stock Photos",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Art-wall-brush-painting_(23698214684).jpg",
+    "changes": "Cropped/resized to 1400x788 and converted to WebP (EXIF stripped)."
+  },
+  {
+    "file": "static/images/categories/fans.webp",
+    "usage": "Category Card — Fans",
+    "title": "File:Modern ceiling fan.jpg",
+    "artist": "CommandProMC",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Modern_ceiling_fan.jpg",
+    "changes": "Cropped/resized to 800x600 and converted to WebP (EXIF stripped)."
+  },
+  {
+    "file": "static/images/categories/switches.webp",
+    "usage": "Category Card — Switches",
+    "title": "File:White light switch.jpg",
+    "artist": "Santeri Viinamäki",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:White_light_switch.jpg",
+    "changes": "Cropped/resized to 800x600 and converted to WebP (EXIF stripped)."
+  },
+  {
+    "file": "static/images/categories/mcbs.webp",
+    "usage": "Category Card — MCBs",
+    "title": "File:MCB Circuit breakers for DIN rail.jpg",
+    "artist": "Santeri Viinamäki",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:MCB_Circuit_breakers_for_DIN_rail.jpg",
+    "changes": "Cropped/resized to 800x600 and converted to WebP (EXIF stripped)."
+  },
+  {
+    "file": "static/images/categories/led-lights.webp",
+    "usage": "Category Card — LED Lights (illustrative warm lighting fixture)",
+    "title": "File:An incandescent light bulb.jpg",
+    "artist": "Young asparagus",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:An_incandescent_light_bulb.jpg",
+    "changes": "Cropped/resized to 800x600 and converted to WebP (EXIF stripped)."
+  },
+  {
+    "file": "static/images/categories/pipes.webp",
+    "usage": "Category Card — Pipes",
+    "title": "File:Acu-Therm Coex white skinned HDPE Pipe lengths..jpg",
+    "artist": "GordonJ86",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Acu-Therm_Coex_white_skinned_HDPE_Pipe_lengths..jpg",
+    "changes": "Cropped/resized to 800x600 and converted to WebP (EXIF stripped)."
+  },
+  {
+    "file": "static/images/categories/pumps.webp",
+    "usage": "Category Card — Pumps",
+    "title": "File:Water pump 2.jpg",
+    "artist": "Killarnee",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Water_pump_2.jpg",
+    "changes": "Cropped/resized to 800x600 and converted to WebP (EXIF stripped)."
+  },
+  {
+    "file": "static/images/categories/paints.webp",
+    "usage": "Category Card — Paints",
+    "title": "File:Open Soy Paint Cans (10481725136).jpg",
+    "artist": "United Soybean Board",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Open_Soy_Paint_Cans_(10481725136).jpg",
+    "changes": "Cropped/resized to 800x600 and converted to WebP (EXIF stripped)."
+  },
+  {
+    "file": "static/images/categories/general-electrical-hardware.webp",
+    "usage": "Category Card — General Electrical & Hardware",
+    "title": "File:Assortment of bolts and screws and other parts.jpg",
+    "artist": "Aqazi1411",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Assortment_of_bolts_and_screws_and_other_parts.jpg",
+    "changes": "Cropped/resized to 800x600 and converted to WebP (EXIF stripped)."
+  }
+]

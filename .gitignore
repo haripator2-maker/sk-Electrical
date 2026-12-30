@@ -1,0 +1,16 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.sqlite3
+*.sqlite3-journal
+.env
+media/
+private_uploads/
+staticfiles/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+*.log
+backups/

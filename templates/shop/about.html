@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}About | {{ shop.name }}{% endblock %}
+{% block meta_description %}{{ shop.name }} has been open in Mambakkam, Chennai since {{ shop.open_since }}. Stocking fans, switches, MCBs, LED lights, pipes, pumps, paints and general electrical &amp; hardware items.{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="{% url 'shop:home' %}">Home</a> / About</p>
+    <h1>About {{ shop.name }}</h1>
+    <p>Open in Mambakkam, Chennai since {{ shop.open_since }}.</p>
+  </div>
+</div>
+
+<section class="section band-white">
+  <div class="wrap split-grid" data-reveal>
+    <div class="form-panel" style="max-width:none;">
+      <h2 style="font-size:1.5rem; margin-bottom:0.85rem;">Shop Details</h2>
+      <dl class="kv-list">
+        <dt>Shop Name</dt>
+        <dd>{{ shop.name }}</dd>
+
+        <dt>Open Since</dt>
+        <dd>{{ shop.open_since }}</dd>
+
+        <dt>Address</dt>
+        <dd>{{ shop.full_address }}</dd>
+
+        <dt>Opening Hours</dt>
+        <dd>{{ shop.hours_summary }}</dd>
+
+        <dt>Phone &amp; WhatsApp</dt>
+        <dd><a href="tel:{{ shop.phone_tel }}">{{ shop.phone_display }}</a></dd>
+      </dl>
+    </div>
+
+    <div class="form-panel" style="max-width:none; background:var(--surface-alt); border-top:4px solid var(--accent);">
+      <h2 style="font-size:1.5rem; margin-bottom:0.75rem;">What We Sell</h2>
+      <p>{{ shop.summary_line }}</p>
+      <p class="small muted">Send us your material list or a photo of a handwritten list to ask for availability and prices.</p>
+      <div class="btn-row" style="margin-top:1.1rem;">
+        <a class="btn btn-accent btn-sm" href="{% url 'enquiries:send_list' %}">Send Your List</a>
+        <a class="btn btn-whatsapp btn-sm" href="{{ shop.whatsapp_url }}" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-outline btn-sm" href="{{ shop.directions_url }}" target="_blank" rel="noopener">Get Directions</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section band-warm">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <h2>Brands We Stock</h2>
+      <a href="{% url 'shop:products' %}">Filter products</a>
+    </div>
+    <div class="data-table-wrap" data-reveal>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">Category</th>
+            <th scope="col">Brands</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for cat in categories %}
+            {% with cat_brands=cat.brands.all %}
+              {% if cat_brands %}
+                <tr>
+                  <th scope="row">{{ cat.name }}</th>
+                  <td>
+                    {% for b in cat_brands %}{{ b.display_label }}{% if not forloop.last %}, {% endif %}{% endfor %}
+                  </td>
+                </tr>
+              {% endif %}
+            {% endwith %}
+          {% endfor %}
+          {% if unassigned_brands %}
+            <tr>
+              <th scope="row">Other brands stocked</th>
+              <td>
+                {% for b in unassigned_brands %}{{ b.display_label }}{% if not forloop.last %}, {% endif %}{% endfor %}
+              </td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section band-paper">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <h2>Daily Hours</h2>
+    </div>
+    <div class="data-table-wrap" style="max-width:560px;" data-reveal>
+      <table class="data-table">
+        <tbody>
+          {% for h in hours %}
+            <tr>
+              <th scope="row">{{ h.get_weekday_display }}</th>
+              <td>{% if h.is_closed %}Closed{% else %}{{ h.open_display }} – {{ h.close_display }}{% endif %}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}
